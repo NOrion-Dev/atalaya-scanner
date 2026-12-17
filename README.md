@@ -21,7 +21,7 @@ The scanner is passive and read-only. It does not try to exploit anything.
 ## Tech stack
 
 - Backend: Python, FastAPI
-- Frontend: to be defined
+- Frontend: React, Vite, TypeScript, Tailwind CSS
 
 ## Getting started
 
