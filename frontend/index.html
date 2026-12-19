@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/atalaya.svg" />
+    <title>Atalaya Scanner — Retro-Futuristic Read-Only Web Security Watchtower</title>
+    <meta
+      name="description"
+      content="Atalaya Scanner is a passive, read-only security scanner for apps built with AI coding tools. Detect exposed API keys, open Supabase tables, and missing security headers."
+    />
+    <meta
+      name="keywords"
+      content="Atalaya Scanner, security scanner, read-only security, AI apps, exposed API keys, Supabase security, security headers"
+    />
+    <meta property="og:title" content="Atalaya Scanner — Security Watchtower for AI-Built Apps" />
+    <meta
+      property="og:description"
+      content="Paste a URL and get a plain-language, read-only report of common web security issues. Built for developers shipping fast with AI coding tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#000000" />
+    <style>
+      :root {
+        --neon-blue: #0080ff;
+        --neon-green: #39ff14;
+        --neon-pink: #ff006e;
+        --neon-80s-pink: #ff10f0;
+        --neon-cyan: #00ffff;
+        --neon-purple: #5d34d0;
+        --deep-black: #1a1a2e;
+        --bg-black: #000000;
+        --metallic-silver: #c0c0c0;
+        --neon-gold: #ffd700;
+        --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --scanline-opacity: 0.22;
+      }
+
+      /* CRT Scanline Overlay */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 50;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 2px,
+          rgba(0, 0, 0, 0.35) 3px,
+          rgba(0, 0, 0, 0.35) 4px
+        );
+        opacity: var(--scanline-opacity);
+      }
+
+      /* Subtle CRT Vignette */
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 49;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 55%,
+          rgba(0, 0, 0, 0.65) 100%
+        );
+      }
+
+      /* Glitch Text Effect */
+      @keyframes atalaya-glitch {
+        0%, 88%, 100% {
+          transform: translate(0, 0) skew(0deg);
+          text-shadow:
+            0 0 10px rgba(0, 255, 255, 0.8),
+            0 0 24px rgba(0, 128, 255, 0.5);
+        }
+        90% {
+          transform: translate(-2px, 1px) skew(-2deg);
+          text-shadow:
+            -3px 0 var(--neon-pink),
+            3px 0 var(--neon-cyan),
+            0 0 18px rgba(255, 0, 110, 0.7);
+        }
+        92% {
+          transform: translate(2px, -1px) skew(2deg);
+          text-shadow:
+            3px 0 var(--neon-pink),
+            -3px 0 var(--neon-cyan),
+            0 0 20px rgba(0, 255, 255, 0.8);
+        }
+        94% {
+          transform: translate(-1px, 0) skew(-1deg);
+          text-shadow:
+            -2px 0 var(--neon-80s-pink),
+            2px 0 var(--neon-blue);
+        }
+        96% {
+          transform: translate(0, 0) skew(0deg);
+        }
+      }
+
+      @keyframes atalaya-scan-beam {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(420%);
+        }
+      }
+
+      @keyframes atalaya-grid-scroll {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: 0 48px;
+        }
+      }
+
+      @keyframes atalaya-pulse-glow {
+        0%, 100% {
+          box-shadow:
+            0 0 14px rgba(0, 255, 255, 0.35),
+            0 0 36px rgba(93, 52, 208, 0.35),
+            inset 0 0 18px rgba(0, 255, 255, 0.12);
+        }
+        50% {
+          box-shadow:
+            0 0 22px rgba(255, 0, 110, 0.45),
+            0 0 48px rgba(0, 128, 255, 0.45),
+            inset 0 0 24px rgba(255, 16, 240, 0.18);
+        }
+      }
+
+      .glitch-text {
+        animation: atalaya-glitch 4.5s infinite linear;
+      }
+
+      .neon-glow-cyan {
+        text-shadow:
+          0 0 8px rgba(0, 255, 255, 0.75),
+          0 0 20px rgba(0, 128, 255, 0.45);
+      }
+
+      .neon-glow-pink {
+        text-shadow:
+          0 0 8px rgba(255, 0, 110, 0.8),
+          0 0 20px rgba(255, 16, 240, 0.45);
+      }
+
+      .neon-border-cyan {
+        box-shadow:
+          0 0 0 1px rgba(0, 255, 255, 0.4),
+          0 0 18px rgba(0, 255, 255, 0.16),
+          inset 0 0 18px rgba(0, 128, 255, 0.08);
+      }
+
+      .neon-border-pink {
+        box-shadow:
+          0 0 0 1px rgba(255, 0, 110, 0.55),
+          0 0 24px rgba(255, 0, 110, 0.28),
+          inset 0 0 22px rgba(255, 16, 240, 0.1);
+      }
+
+      .cyber-grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(0, 255, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 0, 110, 0.07) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      .synth-perspective-floor {
+        background-image:
+          linear-gradient(to right, rgba(0, 255, 255, 0.45) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 0, 110, 0.55) 1px, transparent 1px);
+        background-size: 40px 48px;
+        transform: perspective(360px) rotateX(68deg);
+        transform-origin: center top;
+        animation: atalaya-grid-scroll 2.6s linear infinite;
+      }
+
+      .synth-sun {
+        background: linear-gradient(
+          180deg,
+          #ffd700 0%,
+          #ff006e 48%,
+          #5d34d0 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000 0%,
+          #000 50%,
+          transparent 50%,
+          transparent 54%,
+          #000 54%,
+          #000 63%,
+          transparent 63%,
+          transparent 68%,
+          #000 68%,
+          #000 76%,
+          transparent 76%,
+          transparent 82%,
+          #000 82%,
+          #000 89%,
+          transparent 89%,
+          transparent 95%,
+          #000 95%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          #000 0%,
+          #000 50%,
+          transparent 50%,
+          transparent 54%,
+          #000 54%,
+          #000 63%,
+          transparent 63%,
+          transparent 68%,
+          #000 68%,
+          #000 76%,
+          transparent 76%,
+          transparent 82%,
+          #000 82%,
+          #000 89%,
+          transparent 89%,
+          transparent 95%,
+          #000 95%
+        );
+      }
+
+      .scan-beam {
+        animation: atalaya-scan-beam 3.8s linear infinite;
+      }
+
+      .pulse-glow-frame {
+        animation: atalaya-pulse-glow 4s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-slate-100 antialiased selection:bg-[#ff006e]/40 selection:text-[#00ffff]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

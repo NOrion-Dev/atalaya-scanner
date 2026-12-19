@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #000000;
+    font-family: var(--font-mono);
+  }
+
+  body {
+    font-family: var(--font-mono);
+    background-color: #000000;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(93, 52, 208, 0.35), transparent),
+      radial-gradient(ellipse 55% 40% at 85% 25%, rgba(255, 0, 110, 0.14), transparent),
+      radial-gradient(ellipse 50% 40% at 15% 65%, rgba(0, 128, 255, 0.12), transparent),
+      linear-gradient(180deg, #000000 0%, #0b0b1a 38%, #1a1a2e 72%, #000000 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input[type="checkbox"],
+  label[for] {
+    cursor: pointer;
+  }
+}
