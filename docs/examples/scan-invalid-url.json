@@ -1,0 +1,1 @@
+{"detail": [{"loc": ["body", "url"], "msg": "Enter a valid HTTP or HTTPS URL.", "type": "url_parsing"}]}

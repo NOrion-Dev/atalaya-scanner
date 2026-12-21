@@ -1,0 +1,20 @@
+{
+  "url": "https://example.com/",
+  "status": "completed",
+  "findings": [
+    {
+      "id": "demo-01",
+      "title": "Demo report needs review",
+      "severity": "medium",
+      "description": "This fictional example shows how a report card looks.",
+      "recommendation": "Check that the explanation fits on a phone screen."
+    },
+    {
+      "id": "demo-02",
+      "title": "Sample reminder",
+      "severity": "info",
+      "description": "This is a second example for grouping results.",
+      "recommendation": "Verify the label remains readable without color."
+    }
+  ]
+}
